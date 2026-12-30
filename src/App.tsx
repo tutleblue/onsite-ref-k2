@@ -175,12 +175,12 @@ function Inbox({ orders, stateOf, update, now }: ViewProps & { now: number }) {
             const pick = prepPick[o.id] ?? 15
             return (
               <tr key={o.id} className={s.status === 'new' ? 'is-new' : ''}>
-                <td>
+                <td className="c-app">
                   <span className={`badge ch-${o.channel}`}>{CHANNEL_NAME[o.channel]}</span>
                 </td>
-                <td>{fmtTime(o.at)}</td>
-                <td className="mono">{o.id}</td>
-                <td>
+                <td className="c-time">{fmtTime(o.at)}</td>
+                <td className="mono c-id">{o.id}</td>
+                <td className="c-menu">
                   {o.items.map((i) => (
                     <div key={i.id}>
                       {i.name} x{i.qty}
@@ -188,10 +188,10 @@ function Inbox({ orders, stateOf, update, now }: ViewProps & { now: number }) {
                     </div>
                   ))}
                 </td>
-                <td>{o.request ? <span className="req">{o.request}</span> : '-'}</td>
-                <td>{o.address}</td>
-                <td>{won(o.total)}</td>
-                <td>
+                <td className={o.request ? 'c-req' : 'c-req none'}>{o.request ? <span className="req">{o.request}</span> : '-'}</td>
+                <td className="c-addr">{o.address}</td>
+                <td className="c-total">{won(o.total)}</td>
+                <td className="c-status">
                   {STATUS_LABEL[s.status]}
                   {s.prep ? ` (${s.prep}분)` : ''}
                 </td>

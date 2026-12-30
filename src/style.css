@@ -221,3 +221,141 @@ tr.is-new {
   font-size: 18px;
   padding: 10px 18px;
 }
+
+/* 표가 들어가지 않는 폭: 주문 한 건을 카드 하나로 */
+@media (max-width: 1019px) {
+  header {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  table.orders {
+    display: block;
+    min-width: 0;
+    background: none;
+  }
+  .orders thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .orders tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .orders tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'app id time'
+      'menu menu menu'
+      'req req req'
+      'addr addr addr'
+      'total total status'
+      'act act act';
+    gap: 8px 10px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #ddd;
+    background: #fff;
+  }
+  .orders tr.is-new {
+    background: #fffbe8;
+  }
+  .orders td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-app { grid-area: app; }
+  .c-id { grid-area: id; }
+  .c-time { grid-area: time; }
+  .c-menu { grid-area: menu; font-size: 17px; }
+  .c-req { grid-area: req; }
+  /* 칸은 남기고 눈에서만 감춘다 — 없애면 화면 낭독기에서 뒤 칸이 한 열씩 밀린다 */
+  .c-req.none {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .orders tr:has(.c-req.none) {
+    grid-template-areas:
+      'app id time'
+      'menu menu menu'
+      'addr addr addr'
+      'total total status'
+      'act act act';
+  }
+  .c-addr { grid-area: addr; }
+  .c-total { grid-area: total; font-weight: bold; }
+  .c-status { grid-area: status; }
+  .orders .actions {
+    grid-area: act;
+    display: flex;
+    gap: 8px;
+  }
+  .actions select {
+    margin: 0;
+    padding: 0 8px;
+  }
+  .actions button {
+    flex: 1;
+  }
+  .actions select,
+  .actions button,
+  header button,
+  .tabs button {
+    min-height: 44px;
+  }
+  nav a {
+    padding: 12px 14px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 휴대폰 */
+@media (max-width: 640px) {
+  header,
+  main {
+    padding: 12px;
+  }
+  .summary {
+    gap: 6px;
+  }
+  .sum {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    font-size: 13px;
+    word-break: keep-all;
+  }
+  .sum b {
+    display: block;
+    margin: 2px 0 0;
+  }
+  .tabs button {
+    flex: 1;
+  }
+  .orders tbody,
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .khead {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .kact button {
+    width: 100%;
+    min-height: 56px;
+    font-size: 22px;
+  }
+}
